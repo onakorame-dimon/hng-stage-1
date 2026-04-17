@@ -1,20 +1,24 @@
-<img width="989" height="111" alt="image" src="https://github.com/user-attachments/assets/968577b0-2dbb-49d1-b83d-d19992c096e8" /># hng-stage-1
-HNG Stage 1 Project
+# HNG DEVOPS STAGE 1 PROJECT
+
 
 ## Project Description
 
-An API endpoint created using FastAPI.
+Creating an API endpont using FastAPI.
+
 The API has three endpoints:
 
 GET / : returns the following JSON response exactly:
+
 {
   "message": "API is running"
 }
 
 GET /health : returns the following JSON response exactly:
+
 {
   "message": "healthy"
 }
+
 GET /me : returns the following JSON response exactly:
 
 {
@@ -23,50 +27,83 @@ GET /me : returns the following JSON response exactly:
   "github": " https://github.com/dimon-onakorame"
 }
 
+
 ## Project Architecture
-Architecture 
+
 Client on the Web ==> Nginx server ==> Univcorn server ==> FastAPI 
-The Nginx server, Univcorn server runs on a Ubuntu VM hosted in the cloud. 
+
+The Nginx server, Univcorn server runs on an Ubuntu VM hosted in the cloud. 
 
 
 ## Prequisites to run this project
-There are perquisite software necessary to run this program. 
+There are perequisite software necessary to run this program.
+
 You can use your systems package manager to install them.
-Python3 
-Nginx
-Fast API
 
-Clone this repository 
-Copy the contents of the 
-Git clone : git url 
+- Python3 
+- Nginx
+- Fast API
 
-Configuring the virtual environment
-Create a directory and cd into the directory 
+## Running the Project locally 
 
-Next, create a virtual environment using the command
+```bash
+# Clone the repository
+git clone https://github.com/onakorame-dimon/hng-stage-1.git
 
-Python3 -m venv .venv
+# Ensure you are in the repository directory 
+pwd 
 
-Activate the virtual environment
+#Configuring the virtual environment
+
+#Create a directory and cd into the directory 
+mkdir hng-devops
+cd hng-devops 
+
+#Next, create a virtual environment using the command
+python3 -m venv .venv
+
+# Activate the virtual environment
 Source .venv/bin/activate
 
-Install the FAST API 
-use the command 
+#Install the FAST API 
 pip install fastapi[standard] *
 
-Configure the application
+# Configure the application
 
-Copy the file named main.py to the virtual environment directory
+#Copy the file main.py in the repository directory to the virtual environment directory
 
-Configure the univcorn server as a systemd service. 
+cp main.py hng-devops/main.py
 
-Create the configuration file 
+# Configure the univcorn server as a systemd service. 
 
+# Create the configuration file 
 Sudo nano /etc/systemd/system/fastapi.service 
 
-Copy the contents of the configuration file in fastapi.config   to the file and save it. 
-Ensure you change necessary parameters to match the configuration of your device. 
 
-Start the service using systemctl
-Sudo systemctl 
+# Copy the contents of the configuration file fastapi.config   to the file and save it. 
 
+# NOTE: Ensure you replace [username] with the appropriate username. Also, remember to remove the "[]" 
+
+# Start the service using systemctl
+sudo systemctl start fastapi.service 
+
+# Configure Nginx
+
+# Replace the contents of the file /etc/nginx/sites-available/default with what is in the nginx.conf file
+
+# Reload Nginx
+
+sudo nginx -s reload 
+```
+
+## Testing the api
+
+Use curl to run the below commands to test the api
+
+```bash
+curl [ip-address of server/localhost if running locally]:80 
+```
+
+This should return the message:
+
+{"message": "The API is running"}
